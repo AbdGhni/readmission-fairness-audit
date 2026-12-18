@@ -1,0 +1,89 @@
+{
+ "data": {
+  "n_raw": 101766,
+  "n_after_exclusions": 99340,
+  "n_patients": 69987,
+  "readmit_30d_rate": 0.1138916851218039,
+  "n_train": 59613,
+  "n_val": 19954,
+  "n_test": 19773,
+  "test_readmit_rate": 0.11348808981945077
+ },
+ "flag_rate_target": 0.2,
+ "models": {
+  "logistic_regression": {
+   "threshold_from_val": 0.1431391436031579,
+   "test_flag_rate": 0.19607545643048602,
+   "auroc": 0.6694295696797434,
+   "auroc_ci95": [
+    0.6579738806716374,
+    0.6816143870438723
+   ],
+   "auprc": 0.22485451224823896,
+   "brier": 0.09600111670106175,
+   "prevalence": 0.11348808981945077
+  },
+  "lightgbm": {
+   "threshold_from_val": 0.1550581766313301,
+   "test_flag_rate": 0.1940019218125727,
+   "auroc": 0.680589405750735,
+   "auroc_ci95": [
+    0.6691371452279291,
+    0.6927490157757328
+   ],
+   "auprc": 0.23849417971869105,
+   "brier": 0.09516687943253925,
+   "prevalence": 0.11348808981945077,
+   "test_overall_tpr": 0.4028520499108734,
+   "test_overall_ppv": 0.23566214807090718
+  },
+  "lightgbm_with_race": {
+   "threshold_from_val": 0.1561560741544902,
+   "test_flag_rate": 0.1956202902948465,
+   "auroc": 0.6799793649820328,
+   "auroc_ci95": [
+    0.6689465220063671,
+    0.6924989686617381
+   ],
+   "auprc": 0.24254965859171634,
+   "brier": 0.0949346747092559,
+   "prevalence": 0.11348808981945077
+  }
+ },
+ "equal_opportunity": {
+  "target_tpr_from_val": 0.39655172413793105,
+  "thresholds": {
+   "AfricanAmerican": 0.16422638623131278,
+   "Asian": 0.1550581766313301,
+   "Caucasian": 0.1528869978379761,
+   "Hispanic": 0.17861167563620367,
+   "Other": 0.11478503526587581,
+   "Unknown": 0.11831628358871585
+  },
+  "groups_with_<20_val_positives_use_global": [
+   "Asian"
+  ],
+  "test_flag_rate": 0.19870530521418095,
+  "test_overall_tpr": 0.40240641711229946,
+  "test_overall_ppv": 0.2298294731483838
+ }
+}
+                                    model   attribute            group      n  n_readmitted  observed_rate  mean_predicted_risk  flag_rate    tpr    fpr    ppv  auroc
+12                               lightgbm  race_group  AfricanAmerican   3697           399          0.108                0.113      0.208  0.401  0.185  0.208  0.671
+13                               lightgbm  race_group            Asian    116            10          0.086                0.099      0.155  0.300  0.142  0.167  0.671
+14                               lightgbm  race_group        Caucasian  14813          1736          0.117                0.114      0.194  0.404  0.166  0.244  0.680
+15                               lightgbm  race_group         Hispanic    398            36          0.090                0.105      0.173  0.472  0.144  0.246  0.773
+16                               lightgbm  race_group            Other    302            31          0.103                0.101      0.132  0.355  0.107  0.275  0.703
+17                               lightgbm  race_group          Unknown    447            32          0.072                0.099      0.136  0.344  0.120  0.180  0.653
+18                               lightgbm      gender           Female  10726          1228          0.114                0.115      0.200  0.421  0.172  0.241  0.690
+19                               lightgbm      gender             Male   9047          1016          0.112                0.111      0.187  0.381  0.162  0.229  0.669
+20                               lightgbm    age_band            40-59   5376           560          0.104                0.101      0.156  0.404  0.127  0.269  0.714
+21                               lightgbm    age_band            60-79   9277          1060          0.114                0.116      0.203  0.403  0.178  0.226  0.669
+22                               lightgbm    age_band              80+   3831           467          0.122                0.125      0.216  0.340  0.199  0.192  0.607
+23                               lightgbm    age_band              <40   1289           157          0.122                0.111      0.217  0.586  0.166  0.329  0.776
+36  lightgbm_equal_opportunity_thresholds  race_group  AfricanAmerican   3697           399          0.108                0.113      0.181  0.333  0.162  0.199  0.671
+37  lightgbm_equal_opportunity_thresholds  race_group            Asian    116            10          0.086                0.099      0.155  0.300  0.142  0.167  0.671
+38  lightgbm_equal_opportunity_thresholds  race_group        Caucasian  14813          1736          0.117                0.114      0.201  0.414  0.173  0.241  0.680
+39  lightgbm_equal_opportunity_thresholds  race_group         Hispanic    398            36          0.090                0.105      0.123  0.389  0.097  0.286  0.773
+40  lightgbm_equal_opportunity_thresholds  race_group            Other    302            31          0.103                0.101      0.295  0.548  0.266  0.191  0.703
+41  lightgbm_equal_opportunity_thresholds  race_group          Unknown    447            32          0.072                0.099      0.277  0.562  0.255  0.145  0.653

@@ -1,0 +1,82 @@
+{
+  "data": {
+    "n_raw": 101766,
+    "n_after_exclusions": 99340,
+    "n_patients": 69987,
+    "readmit_30d_rate": 0.1138916851218039,
+    "n_train": 59613,
+    "n_val": 19954,
+    "n_test": 19773,
+    "test_readmit_rate": 0.11348808981945077
+  },
+  "flag_rate_target": 0.2,
+  "models": {
+    "logistic_regression": {
+      "threshold_from_val": 0.1431391436031579,
+      "test_flag_rate": 0.19607545643048602,
+      "auroc": 0.6694295696797434,
+      "auroc_ci95": [
+        0.6579738806716374,
+        0.6816143870438723
+      ],
+      "auprc": 0.22485451224823896,
+      "brier": 0.09600111670106175,
+      "prevalence": 0.11348808981945077
+    },
+    "lightgbm": {
+      "threshold_from_val": 0.1550581766313301,
+      "test_flag_rate": 0.1940019218125727,
+      "auroc": 0.680589405750735,
+      "auroc_ci95": [
+        0.6691371452279291,
+        0.6927490157757328
+      ],
+      "auprc": 0.23849417971869105,
+      "brier": 0.09516687943253925,
+      "prevalence": 0.11348808981945077,
+      "test_overall_tpr": 0.4028520499108734,
+      "test_overall_ppv": 0.23566214807090718
+    },
+    "lightgbm_with_race": {
+      "threshold_from_val": 0.1561560741544902,
+      "test_flag_rate": 0.1956202902948465,
+      "auroc": 0.6799793649820328,
+      "auroc_ci95": [
+        0.6689465220063671,
+        0.6924989686617381
+      ],
+      "auprc": 0.24254965859171634,
+      "brier": 0.0949346747092559,
+      "prevalence": 0.11348808981945077
+    }
+  },
+  "equal_opportunity": {
+    "target_tpr_from_val": 0.39655172413793105,
+    "thresholds": {
+      "AfricanAmerican": 0.16422638623131278,
+      "Asian": 0.1550581766313301,
+      "Caucasian": 0.1528869978379761,
+      "Hispanic": 0.17861167563620367,
+      "Other": 0.11478503526587581,
+      "Unknown": 0.11831628358871585
+    },
+    "groups_with_<20_val_positives_use_global": [
+      "Asian"
+    ],
+    "test_flag_rate": 0.19870530521418095,
+    "test_overall_tpr": 0.40240641711229946,
+    "test_overall_ppv": 0.2298294731483838
+  },
+  "lightgbm_top_features_gain": {
+    "number_inpatient": 0.2255,
+    "discharge_disposition_id": 0.1486,
+    "num_lab_procedures": 0.0727,
+    "diag1_group": 0.0571,
+    "num_medications": 0.0545,
+    "prior_visits": 0.0543,
+    "time_in_hospital": 0.0476,
+    "specialty": 0.0422,
+    "diag2_group": 0.039,
+    "diag3_group": 0.0388
+  }
+}
